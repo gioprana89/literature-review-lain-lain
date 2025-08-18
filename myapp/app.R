@@ -57,6 +57,8 @@ modul_literature_review_ui <- function(id) {
                uiOutput(ns("buka_pemilihan_informasi_artikel_jurnal_aplikasi_cbsem_amos_tanpa_normalitas_scopus")),
                DT::DTOutput(ns("buka_data_artikel_jurnal_aplikasi_cbsem_amos_tanpa_normalitas_scopus")),
                
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_cbsem_dengan_amos_jurnal_nasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_cbsem_dengan_amos_jurnal_nasional")),
                
                
                br()
@@ -243,7 +245,13 @@ modul_literature_review_server <- function(input, output, session) {
                     
                     
                     
-                    "Artikel Jurnal Aplikasi Covariance Based Structural Equation Modeling (CB-SEM) dengan Software AMOS, tanpa Uji Normalitas, yang Terindeks Scopus (10 Artikel)"
+ "Artikel Jurnal Aplikasi Covariance Based Structural Equation Modeling (CB-SEM) dengan Software AMOS, tanpa Uji Normalitas, yang Terindeks Scopus (10 Artikel)",
+ 
+ 
+ 
+ 
+ "Aplikasi CB-SEM dengan Software AMOS, pada Artikel di Jurnal Nasional (3 Artikel)"
+ 
                     
      
                     
@@ -469,6 +477,136 @@ modul_literature_review_server <- function(input, output, session) {
     
     
   })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_cbsem_dengan_amos_jurnal_nasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi CBSEM dengan Software AMOS, Jurnal Nasional.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_cbsem_dengan_amos_jurnal_nasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi CB-SEM dengan Software AMOS, pada Artikel di Jurnal Nasional (3 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_cbsem_dengan_amos_jurnal_nasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_cbsem_dengan_amos_jurnal_nasional()), 
+                         selected=c("Jurnal", "Judul", "Terindeks Scopus", "Uji-Uji Goodness of Fit", "Ada Melakukan Uji Normalitas" ), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_cbsem_dengan_amos_jurnal_nasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi CB-SEM dengan Software AMOS, pada Artikel di Jurnal Nasional (3 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi CBSEM dengan Software AMOS, Jurnal Nasional.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_cbsem_dengan_amos_jurnal_nasional <- input$terpilih_variabel_aplikasi_cbsem_dengan_amos_jurnal_nasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_cbsem_dengan_amos_jurnal_nasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   
   
   
