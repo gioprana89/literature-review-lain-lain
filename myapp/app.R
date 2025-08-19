@@ -65,6 +65,69 @@ modul_literature_review_ui <- function(id) {
                DT::DTOutput(ns("buka_data_aplikasi_cbsem_dengan_lisrel_jurnal_nasional")),
                
                
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_ancova_dengan_spss_jurnal_nasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_aplikasi_ancova_dengan_spss_jurnal_nasional")),
+               
+               
+               
+               
+               
+               
+               
+               
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_regresi_datapanel_eviews_jurnalnasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_aplikasi_regresi_datapanel_eviews_jurnalnasional")),
+               
+               
+               
+               
+               
+               
+               
+               
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_regresi_datapanel_stata_jurnalnasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_aplikasi_regresi_datapanel_stata_jurnalnasional")),
+               
+               
+               
+               
+               
+               
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_2sls_stata_jurnalnasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_aplikasi_2sls_stata_jurnalnasional")),
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_manova_spss_jurnalnasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_aplikasi_manova_spss_jurnalnasional")),
+               
+               
+               
+               
+               
+               
+               
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_var_stata_jurnalnasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_aplikasi_var_stata_jurnalnasional")),
+               
+               
+               
+               
+               
+               
+               
+               uiOutput(ns("buka_pemilihan_informasi_aplikasi_vecm_eviews_jurnalnasional")),
+               DT::DTOutput(ns("buka_data_aplikasi_aplikasi_vecm_eviews_jurnalnasional")),
+               
+               
+               
+               
                br()
                
                
@@ -257,7 +320,52 @@ modul_literature_review_server <- function(input, output, session) {
  "Aplikasi CB-SEM dengan Software AMOS, pada Artikel di Jurnal Nasional (3 Artikel)",
  
  
- "Aplikasi CB-SEM dengan Software LISREL, pada Artikel di Jurnal Nasional (3 Artikel)"
+ "Aplikasi CB-SEM dengan Software LISREL, pada Artikel di Jurnal Nasional (3 Artikel)",
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ "Aplikasi Analysis of Covariance (ANCOVA) dengan Software SPSS, pada Artikel di Jurnal Nasional (1 Artikel)",
+ 
+ 
+ 
+ 
+ 
+ 
+ "Aplikasi Regresi Data Panel dengan Software EViews, pada Artikel di Jurnal Nasional (1 Artikel)",
+ 
+ 
+ 
+ "Aplikasi Regresi Data Panel dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)",
+ 
+ 
+ 
+ 
+ 
+ 
+ "Aplikasi Two Stage Least Squares (2SLS) dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)",
+ 
+ 
+ 
+ 
+ 
+ "Aplikasi Multivariate Analysis of Variance (MANOVA) dengan Software SPSS, pada Artikel di Jurnal Nasional (2 Artikel)",
+ 
+ 
+ 
+ "Aplikasi Vector Auto Regression (VAR) dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)",
+ 
+ 
+ 
+ 
+ "Aplikasi Vector Error Correction Model (VECM) dengan Software EViews, pada Artikel di Jurnal Nasional (1 Artikel)"
+ 
+ 
+ 
+ 
  
                     
      
@@ -748,6 +856,930 @@ modul_literature_review_server <- function(input, output, session) {
   
   
   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_ancova_dengan_spss_jurnal_nasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi ANCOVA dengan Software SPSS Jurnal Nasional.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_ancova_dengan_spss_jurnal_nasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Analysis of Covariance (ANCOVA) dengan Software SPSS, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_ancova_dengan_spss_jurnal_nasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_ancova_dengan_spss_jurnal_nasional()), 
+                         selected=c("Jurnal", "Judul", "Informasi (1)", "Author"), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_aplikasi_ancova_dengan_spss_jurnal_nasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Analysis of Covariance (ANCOVA) dengan Software SPSS, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi ANCOVA dengan Software SPSS Jurnal Nasional.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_ancova_dengan_spss_jurnal_nasional <- input$terpilih_variabel_aplikasi_ancova_dengan_spss_jurnal_nasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_ancova_dengan_spss_jurnal_nasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_regresi_datapanel_eviews_jurnalnasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi Regresi Data Panel dengan Software EViews.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_regresi_datapanel_eviews_jurnalnasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Regresi Data Panel dengan Software EViews, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_regresi_datapanel_eviews_jurnalnasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_regresi_datapanel_eviews_jurnalnasional()), 
+                         selected=c("Jurnal", "Judul", "Informasi (1)", "Author"), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_aplikasi_regresi_datapanel_eviews_jurnalnasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Regresi Data Panel dengan Software EViews, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi Regresi Data Panel dengan Software EViews.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_regresi_datapanel_eviews_jurnalnasional <- input$terpilih_variabel_aplikasi_regresi_datapanel_eviews_jurnalnasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_regresi_datapanel_eviews_jurnalnasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_regresi_datapanel_stata_jurnalnasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi Regresi Data Panel dengan Software STATA.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_regresi_datapanel_stata_jurnalnasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Regresi Data Panel dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_regresi_datapanel_stata_jurnalnasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_regresi_datapanel_stata_jurnalnasional()), 
+                         selected=c("Jurnal", "Judul", "Informasi (1)", "Author"), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_aplikasi_regresi_datapanel_stata_jurnalnasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Regresi Data Panel dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi Regresi Data Panel dengan Software STATA.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_regresi_datapanel_stata_jurnalnasional <- input$terpilih_variabel_aplikasi_regresi_datapanel_stata_jurnalnasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_regresi_datapanel_stata_jurnalnasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_2sls_stata_jurnalnasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi Two Stage Least Squares 2SLS dengan Software STATA.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_2sls_stata_jurnalnasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Two Stage Least Squares (2SLS) dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_2sls_stata_jurnalnasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_2sls_stata_jurnalnasional()), 
+                         selected=c("Jurnal", "Judul", "Informasi (1)", "Author"), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_aplikasi_2sls_stata_jurnalnasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Two Stage Least Squares (2SLS) dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi Two Stage Least Squares 2SLS dengan Software STATA.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_2sls_stata_jurnalnasional <- input$terpilih_variabel_aplikasi_2sls_stata_jurnalnasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_2sls_stata_jurnalnasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_manova_spss_jurnalnasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi MANOVA dengan Software SPSS Jurnal Nasional.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_manova_spss_jurnalnasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Multivariate Analysis of Variance (MANOVA) dengan Software SPSS, pada Artikel di Jurnal Nasional (2 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_manova_spss_jurnalnasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_manova_spss_jurnalnasional()), 
+                         selected=c("Jurnal", "Judul", "Informasi (1)", "Author"), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_aplikasi_manova_spss_jurnalnasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Multivariate Analysis of Variance (MANOVA) dengan Software SPSS, pada Artikel di Jurnal Nasional (2 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi MANOVA dengan Software SPSS Jurnal Nasional.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_manova_spss_jurnalnasional <- input$terpilih_variabel_aplikasi_manova_spss_jurnalnasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_manova_spss_jurnalnasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_var_stata_jurnalnasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi VAR dengan Software STATA Jurnal Nasional.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_var_stata_jurnalnasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Vector Auto Regression (VAR) dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_var_stata_jurnalnasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_var_stata_jurnalnasional()), 
+                         selected=c("Jurnal", "Judul", "Informasi (1)", "Author"), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_aplikasi_var_stata_jurnalnasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Vector Auto Regression (VAR) dengan Software STATA, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi VAR dengan Software STATA Jurnal Nasional.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_var_stata_jurnalnasional <- input$terpilih_variabel_aplikasi_var_stata_jurnalnasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_var_stata_jurnalnasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  #########################
+  #########################
+  
+  
+  nama_variabel_aplikasi_vecm_eviews_jurnalnasional <- function()
+  {
+    
+    dat <- read_xlsx("Aplikasi VECM dengan Software EViews Jurnal Nasional.xlsx")
+    dat <- as.data.frame(dat)
+    
+    nama <- colnames(dat)
+    
+    return(nama)
+    
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  output$buka_pemilihan_informasi_aplikasi_vecm_eviews_jurnalnasional <- renderUI({
+    
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Vector Error Correction Model (VECM) dengan Software EViews, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      
+      checkboxGroupInput(session$ns("terpilih_variabel_aplikasi_vecm_eviews_jurnalnasional"), 
+                         label="Pilih Variabel:", choices = c(nama_variabel_aplikasi_vecm_eviews_jurnalnasional()), 
+                         selected=c("Jurnal", "Judul", "Informasi (1)", "Author"), inline = TRUE)
+      
+      
+    }
+    
+    
+    
+  })
+  
+  
+  
+  
+  
+  ##################
+  
+  
+  
+  
+  
+  output$buka_data_aplikasi_aplikasi_vecm_eviews_jurnalnasional <- DT::renderDT({
+    
+    
+    if(input$terpilih_topik_paper == "Aplikasi Vector Error Correction Model (VECM) dengan Software EViews, pada Artikel di Jurnal Nasional (1 Artikel)")
+    {
+      
+      dat <- read_xlsx("Aplikasi VECM dengan Software EViews Jurnal Nasional.xlsx")
+      dat <- as.data.frame(dat)
+      
+      nama <- colnames(dat)
+      
+      
+      terpilih_variabel_aplikasi_vecm_eviews_jurnalnasional <- input$terpilih_variabel_aplikasi_vecm_eviews_jurnalnasional
+      
+      dat_baru <- dat[c(terpilih_variabel_aplikasi_vecm_eviews_jurnalnasional)]
+      
+      print(dat_baru)
+      
+      
+    }
+    
+    
+  })
   
   
   
